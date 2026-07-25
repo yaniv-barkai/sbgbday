@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   normalizeGuestCount,
+  rsvpAdminPatchSchema,
+  rsvpDeleteSchema,
   rsvpInputSchema,
   rsvpPatchSchema,
   type RsvpRow,
@@ -141,22 +143,27 @@ export async function POST(request: NextRequest) {
 export async function PATCH(request: NextRequest) {
   try {
     const body = await request.json();
-    const parsed = rsvpPatchSchema.safeParse(body);
+    const supabase = getSupabaseAdmin();
 
-    if (!parsed.success) {
+    const byToken = rsvpPatchSchema.safeParse(body);
+    const byId = rsvpAdminPatchSchema.safeParse(body);
+
+    if (!byToken.success && !byId.success) {
       return NextResponse.json(
         {
-          error: parsed.error.issues[0]?.message ?? "Invalid RSVP",
-          issues: parsed.error.issues,
+          error:
+            byToken.error.issues[0]?.message ??
+            byId.error.issues[0]?.message ??
+            "Invalid RSVP",
         },
         { status: 400 },
       );
     }
 
-    const { name, status, guestCount, editToken } = parsed.data;
-    const supabase = getSupabaseAdmin();
+    const payload = byToken.success ? byToken.data : byId.data!;
+    const { name, status, guestCount } = payload;
 
-    const { data, error } = await supabase
+    let query = supabase
       .from("rsvps")
       .update({
         name,
@@ -164,9 +171,15 @@ export async function PATCH(request: NextRequest) {
         guest_count: normalizeGuestCount(status, guestCount),
         updated_at: new Date().toISOString(),
       })
-      .eq("edit_token", editToken)
-      .select("*")
-      .maybeSingle();
+      .select("*");
+
+    if (byToken.success) {
+      query = query.eq("edit_token", byToken.data.editToken);
+    } else {
+      query = query.eq("id", byId.data!.id);
+    }
+
+    const { data, error } = await query.maybeSingle();
 
     if (error) {
       console.error(error);
@@ -185,6 +198,48 @@ export async function PATCH(request: NextRequest) {
       rsvp: publicRsvp(row),
       editToken: row.edit_token,
     });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json(
+      { error: "Server configuration error" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const parsed = rsvpDeleteSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message ?? "Invalid request" },
+        { status: 400 },
+      );
+    }
+
+    const supabase = getSupabaseAdmin();
+    const { data, error } = await supabase
+      .from("rsvps")
+      .delete()
+      .eq("id", parsed.data.id)
+      .select("id")
+      .maybeSingle();
+
+    if (error) {
+      console.error(error);
+      return NextResponse.json(
+        { error: "Could not delete RSVP" },
+        { status: 500 },
+      );
+    }
+
+    if (!data) {
+      return NextResponse.json({ error: "RSVP not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({ ok: true });
   } catch (err) {
     console.error(err);
     return NextResponse.json(

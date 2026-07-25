@@ -11,7 +11,7 @@ export const rsvpInputSchema = z
       .min(1, "Please enter your name")
       .max(100, "Name is too long"),
     status: z.enum(RSVP_STATUSES),
-    guestCount: z.number().int().min(1).max(50).nullable().optional(),
+    guestCount: z.number().int().min(1).max(6).nullable().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.status === "coming") {
@@ -34,6 +34,17 @@ export const rsvpPatchSchema = rsvpInputSchema.and(
 );
 
 export type RsvpPatchInput = z.infer<typeof rsvpPatchSchema>;
+
+/** Admin dashboard updates by row id (no edit token). */
+export const rsvpAdminPatchSchema = rsvpInputSchema.and(
+  z.object({
+    id: z.string().uuid("Invalid RSVP id"),
+  }),
+);
+
+export const rsvpDeleteSchema = z.object({
+  id: z.string().uuid("Invalid RSVP id"),
+});
 
 export type RsvpRow = {
   id: string;

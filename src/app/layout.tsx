@@ -60,7 +60,9 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${outfit.variable} ${greatVibes.variable} h-full`}
     >
-      <body className="min-h-full antialiased">{children}</body>
+      <body className="min-h-full antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }

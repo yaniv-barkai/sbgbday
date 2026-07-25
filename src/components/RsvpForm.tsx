@@ -242,10 +242,7 @@ export default function RsvpForm({ initialToken }: Props) {
           <span className="mb-2 block text-sm font-medium text-foreground">
             Number of people
           </span>
-          <input
-            type="number"
-            min={1}
-            max={50}
+          <select
             required
             value={form.guestCount}
             onChange={(e) =>
@@ -254,8 +251,17 @@ export default function RsvpForm({ initialToken }: Props) {
                 guestCount: Number(e.target.value) || 1,
               }))
             }
-            className="w-full rounded-xl border border-card-border bg-blush/40 px-4 py-3 text-base text-foreground outline-none ring-rose focus:ring-2"
-          />
+            className="w-full appearance-none rounded-xl border border-card-border bg-blush/40 bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat px-4 py-3 text-base text-foreground outline-none ring-rose focus:ring-2"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b5560'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`,
+            }}
+          >
+            {Array.from({ length: 6 }, (_, i) => i + 1).map((n) => (
+              <option key={n} value={n}>
+                {n} {n === 1 ? "person" : "people"}
+              </option>
+            ))}
+          </select>
           <span className="mt-1 block text-xs text-ink-muted">
             Total headcount including you
           </span>
