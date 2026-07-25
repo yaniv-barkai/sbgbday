@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  /* Matched to Shir’s invite illustration */
+  --background: #fbf7f4;
+  --foreground: #2c2426;
+  --blush: #f8e8ee;
+  --blush-deep: #f0d0dc;
+  --rose: #e89ab0;
+  --rose-bright: #e56b8f;
+  --magenta: #d94a7c;
+  --cream: #fffaf8;
+  --ink-muted: #6b5560;
+  --card-border: #f0d5df;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-rose: var(--rose);
+  --color-rose-bright: var(--rose-bright);
+  --color-magenta: var(--magenta);
+  --color-cream: var(--cream);
+  --color-ink-muted: var(--ink-muted);
+  --color-card-border: var(--card-border);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-outfit);
+  --font-script: var(--font-script);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out both;
+}
+
+.font-display {
+  font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}
