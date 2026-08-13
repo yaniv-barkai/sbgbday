@@ -10,9 +10,10 @@ export default function HomePage() {
           <Image
             src={INVITE_IMAGE}
             alt={`${PARTY.name} — ${PARTY.title}`}
-            width={735}
-            height={1024}
+            width={1470}
+            height={2048}
             priority
+            quality={95}
             className="h-auto w-full object-cover object-top"
             sizes="(max-width: 430px) 100vw, 430px"
           />

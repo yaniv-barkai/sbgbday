@@ -37,8 +37,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: INVITE_IMAGE,
-        width: 735,
-        height: 1024,
+        width: 1470,
+        height: 2048,
         alt: `${PARTY.name} — ${PARTY.title}`,
       },
     ],
