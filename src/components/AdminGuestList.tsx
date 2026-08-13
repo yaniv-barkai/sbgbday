@@ -215,14 +215,14 @@ export default function AdminGuestList() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">
+        <h1 className="font-pixel text-sm leading-relaxed text-orange sm:text-base">
           Guest list
         </h1>
         <button
           type="button"
           onClick={refresh}
           disabled={loading}
-          className="rounded-xl border border-card-border bg-cream px-4 py-2 text-sm font-medium text-rose-bright hover:bg-blush disabled:opacity-50"
+          className="font-typewriter rounded-none border border-card-border bg-cream/70 px-4 py-2 text-xs font-medium uppercase tracking-widest text-orange hover:bg-paper disabled:opacity-50"
         >
           {loading ? "Loading…" : "Refresh"}
         </button>
@@ -237,10 +237,10 @@ export default function AdminGuestList() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-2xl border border-card-border bg-cream/90 p-4 text-center shadow-sm shadow-rose/10"
+            className="border border-card-border bg-cream/60 p-4 text-center"
           >
-            <p className="text-2xl font-semibold text-magenta">{stat.value}</p>
-            <p className="mt-1 text-xs font-medium uppercase tracking-wide text-ink-muted">
+            <p className="font-typewriter text-2xl font-semibold text-orange">{stat.value}</p>
+            <p className="font-typewriter mt-1 text-[11px] font-medium uppercase tracking-widest text-ink-muted">
               {stat.label}
             </p>
           </div>
@@ -248,21 +248,21 @@ export default function AdminGuestList() {
       </div>
 
       {error && (
-        <p className="rounded-xl bg-blush px-4 py-3 text-sm text-magenta">
+        <p className="font-typewriter border border-orange bg-paper px-4 py-3 text-xs uppercase tracking-widest text-orange-deep">
           {error}
         </p>
       )}
 
       {!loading && !error && rsvps.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-card-border bg-cream/60 p-8 text-center text-ink-muted">
+        <p className="font-typewriter border border-dashed border-card-border bg-cream/50 p-8 text-center text-xs uppercase tracking-widest text-ink-muted">
           No RSVPs yet.
         </p>
       )}
 
       {rsvps.length > 0 && (
-        <div className="overflow-x-auto rounded-2xl border border-card-border bg-cream/90 shadow-sm shadow-rose/10">
-          <table className="w-full min-w-[40rem] text-left text-sm">
-            <thead className="border-b border-card-border bg-blush/80 text-ink-muted">
+        <div className="overflow-x-auto border border-card-border bg-cream/60">
+          <table className="font-typewriter w-full min-w-[40rem] text-left text-sm">
+            <thead className="border-b border-card-border bg-paper text-xs uppercase tracking-widest text-ink-muted">
               <tr>
                 {(
                   [
@@ -294,7 +294,7 @@ export default function AdminGuestList() {
                 return (
                   <tr
                     key={rsvp.id}
-                    className="border-b border-blush last:border-0"
+                    className="border-b border-paper last:border-0"
                   >
                     {isEditing ? (
                       <>
@@ -304,7 +304,7 @@ export default function AdminGuestList() {
                             onChange={(e) =>
                               setDraft({ ...draft, name: e.target.value })
                             }
-                            className="w-full min-w-[8rem] rounded-lg border border-card-border bg-cream px-2 py-1.5 text-foreground outline-none ring-rose focus:ring-2"
+                            className="w-full min-w-[8rem] rounded-none border border-card-border bg-cream px-2 py-1.5 text-foreground outline-none ring-orange focus:ring-2"
                           />
                         </td>
                         <td className="px-4 py-3">
@@ -316,7 +316,7 @@ export default function AdminGuestList() {
                                 status: e.target.value as RsvpStatus,
                               })
                             }
-                            className="rounded-lg border border-card-border bg-cream px-2 py-1.5 text-foreground outline-none ring-rose focus:ring-2"
+                            className="rounded-none border border-card-border bg-cream px-2 py-1.5 text-foreground outline-none ring-orange focus:ring-2"
                           >
                             <option value="coming">Coming</option>
                             <option value="maybe">Maybe</option>
@@ -333,7 +333,7 @@ export default function AdminGuestList() {
                                   guestCount: Number(e.target.value) || 1,
                                 })
                               }
-                              className="rounded-lg border border-card-border bg-cream px-2 py-1.5 text-foreground outline-none ring-rose focus:ring-2"
+                              className="rounded-none border border-card-border bg-cream px-2 py-1.5 text-foreground outline-none ring-orange focus:ring-2"
                             >
                               {Array.from({ length: 6 }, (_, i) => i + 1).map(
                                 (n) => (
@@ -356,7 +356,7 @@ export default function AdminGuestList() {
                               type="button"
                               disabled={isBusy || !draft.name.trim()}
                               onClick={() => void saveEdit(rsvp.id)}
-                              className="rounded-lg bg-rose-bright px-3 py-1.5 text-xs font-semibold text-white hover:bg-magenta disabled:opacity-50"
+                              className="rounded-none bg-orange px-3 py-1.5 text-xs font-semibold uppercase tracking-widest text-cream hover:bg-orange-deep disabled:opacity-50"
                             >
                               {isBusy ? "Saving…" : "Save"}
                             </button>
@@ -364,7 +364,7 @@ export default function AdminGuestList() {
                               type="button"
                               disabled={isBusy}
                               onClick={cancelEdit}
-                              className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-medium text-ink-muted hover:bg-blush disabled:opacity-50"
+                              className="rounded-none border border-card-border px-3 py-1.5 text-xs font-medium uppercase tracking-widest text-ink-muted hover:bg-paper disabled:opacity-50"
                             >
                               Cancel
                             </button>
@@ -378,9 +378,9 @@ export default function AdminGuestList() {
                         </td>
                         <td className="px-4 py-3">
                           <span
-                            className={`inline-block rounded-lg px-2.5 py-1 text-xs font-medium ${
+                            className={`inline-block px-2.5 py-1 text-xs font-medium uppercase tracking-widest ${
                               rsvp.status === "coming"
-                                ? "bg-blush text-magenta"
+                                ? "bg-paper text-orange"
                                 : rsvp.status === "maybe"
                                   ? "bg-amber-50 text-amber-800"
                                   : "bg-stone-100 text-stone-600"
@@ -401,7 +401,7 @@ export default function AdminGuestList() {
                               type="button"
                               disabled={isBusy || editingId !== null}
                               onClick={() => startEdit(rsvp)}
-                              className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-medium text-rose-bright hover:bg-blush disabled:opacity-50"
+                              className="rounded-none border border-card-border px-3 py-1.5 text-xs font-medium uppercase tracking-widest text-orange hover:bg-paper disabled:opacity-50"
                             >
                               Edit
                             </button>
@@ -409,7 +409,7 @@ export default function AdminGuestList() {
                               type="button"
                               disabled={isBusy}
                               onClick={() => void deleteRsvp(rsvp)}
-                              className="rounded-lg border border-card-border px-3 py-1.5 text-xs font-medium text-stone-600 hover:border-magenta hover:bg-blush hover:text-magenta disabled:opacity-50"
+                              className="rounded-none border border-card-border px-3 py-1.5 text-xs font-medium uppercase tracking-widest text-stone-600 hover:border-orange hover:bg-paper hover:text-orange-deep disabled:opacity-50"
                             >
                               {isBusy ? "…" : "Delete"}
                             </button>

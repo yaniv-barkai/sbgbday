@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { DM_Sans, Outfit, Great_Vibes } from "next/font/google";
+import { IBM_Plex_Mono, Great_Vibes, Press_Start_2P } from "next/font/google";
 import { INVITE_IMAGE, PARTY } from "@/lib/party";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
-
-const outfit = Outfit({
-  variable: "--font-outfit",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
 const greatVibes = Great_Vibes({
   variable: "--font-script",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const pressStart = Press_Start_2P({
+  variable: "--font-pixel",
   weight: "400",
   subsets: ["latin"],
 });
@@ -27,24 +29,24 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: `${PARTY.title} — You’re invited`,
-  description: `${PARTY.tagline}. RSVP for ${PARTY.name}’s birthday celebration.`,
+  title: `${PARTY.name} — ${PARTY.title}`,
+  description: `${PARTY.tagline}. ${PARTY.date} · ${PARTY.time} · ${PARTY.location}`,
   openGraph: {
-    title: `${PARTY.headline} — ${PARTY.title}`,
-    description: `${PARTY.date} · ${PARTY.time} · ${PARTY.location}`,
+    title: `${PARTY.name} presents ${PARTY.title}`,
+    description: `${PARTY.tagline} · ${PARTY.date} · ${PARTY.time} · ${PARTY.location}`,
     images: [
       {
         url: INVITE_IMAGE,
-        width: 723,
+        width: 735,
         height: 1024,
-        alt: "Shir Ben Galim 30th birthday invitation",
+        alt: `${PARTY.name} — ${PARTY.title}`,
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PARTY.headline} — ${PARTY.title}`,
+    title: `${PARTY.name} presents ${PARTY.title}`,
     description: PARTY.tagline,
     images: [INVITE_IMAGE],
   },
@@ -58,7 +60,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${outfit.variable} ${greatVibes.variable} h-full`}
+      className={`${plexMono.variable} ${greatVibes.variable} ${pressStart.variable} h-full`}
     >
       <body className="min-h-full antialiased" suppressHydrationWarning>
         {children}

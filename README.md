@@ -1,10 +1,10 @@
-# Shir’s 30s — birthday RSVP
+# A22 Studio — After Dark RSVP
 
-Pastel-pink invitation site for WhatsApp sharing. Guests RSVP on the home page; you view responses on a private admin URL.
+Crumpled-paper invitation site for WhatsApp sharing. Guests RSVP on the home page; you view responses on a private admin URL.
 
 ## Features
 
-- Invite page with Shir’s invitation artwork, party details, and RSVP form
+- Invite page with After Dark flyer artwork, paper texture, and RSVP form
 - Responses: **Coming** (with guest count), **Maybe**, or **Can’t make it**
 - Guests can **update** their RSVP later via a private edit link (saved on the same phone)
 - Admin guest list with Coming / Maybe / Declined counts and total headcount
@@ -34,7 +34,7 @@ Never commit `.env.local` or expose the service role key in the browser.
 
 ### 3. Assets & copy
 
-- Invite artwork lives at [`public/invite.jpg`](public/invite.jpg)
+- Invite artwork lives at [`public/invite.jpg`](public/invite.jpg); paper texture at [`public/paper.jpg`](public/paper.jpg)
 - Edit party date / time / location in [`src/lib/party.ts`](src/lib/party.ts)
 
 ### 4. Run locally
@@ -45,7 +45,7 @@ npm run dev
 ```
 
 - Invite: [http://localhost:3000](http://localhost:3000)
-- Admin (bookmark privately): [http://localhost:3000/guests-shir-30-a8f2](http://localhost:3000/guests-shir-30-a8f2)
+- Admin (bookmark privately): [http://localhost:3000/check-my-guests](http://localhost:3000/check-my-guests)
 
 ## Deploy on Vercel
 
@@ -61,7 +61,7 @@ WhatsApp link previews use Open Graph metadata (title + `invite.jpg`).
 
 ## Admin path
 
-Default admin route: `/guests-shir-30-a8f2`  
+Default admin route: `/check-my-guests`  
 Change it by renaming the folder under `src/app/` and updating `ADMIN_PATH` in `src/lib/party.ts` if you reference it elsewhere.
 
 ## Tech

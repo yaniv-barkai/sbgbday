@@ -16,8 +16,8 @@ type FormState = {
 };
 
 const SUCCESS_COPY: Record<RsvpStatus, string> = {
-  coming: "Thanks! See you there.",
-  maybe: "Got it — maybe see you!",
+  coming: "You’re on the list.",
+  maybe: "Got it — maybe see you after dark.",
   declined: "Thanks for letting us know.",
 };
 
@@ -40,6 +40,9 @@ async function loadRsvpByToken(token: string): Promise<LoadedRsvp | null> {
     editToken: data.rsvp.editToken,
   };
 }
+
+const fieldClass =
+  "w-full rounded-none border border-card-border bg-cream/70 px-4 py-3 font-typewriter text-base text-foreground outline-none ring-orange placeholder:text-ink-muted/60 focus:ring-2";
 
 export default function RsvpForm({ initialToken }: Props) {
   const [form, setForm] = useState<FormState>({
@@ -141,24 +144,26 @@ export default function RsvpForm({ initialToken }: Props) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-card-border bg-cream/90 p-6 shadow-sm shadow-rose/10 sm:p-8">
-        <p className="text-center text-ink-muted">Loading your RSVP…</p>
+      <div className="border border-card-border bg-cream/50 p-6 sm:p-8">
+        <p className="font-typewriter text-center text-sm uppercase tracking-widest text-ink-muted">
+          Loading your RSVP…
+        </p>
       </div>
     );
   }
 
   if (successStatus && savedToken) {
     return (
-      <div className="animate-fade-in rounded-2xl border border-card-border bg-cream/90 p-6 text-center shadow-sm shadow-rose/10 sm:p-8">
-        <p className="font-script text-3xl text-magenta sm:text-4xl">
+      <div className="animate-fade-in border border-card-border bg-cream/50 p-6 text-center sm:p-8">
+        <p className="font-script text-4xl text-orange">
           {SUCCESS_COPY[successStatus]}
         </p>
-        <p className="mt-3 text-sm text-ink-muted">
+        <p className="font-typewriter mt-4 text-xs uppercase tracking-widest text-ink-muted">
           You can update your answer anytime from this phone.
         </p>
         <Link
           href={`/edit/${savedToken}`}
-          className="mt-6 inline-block text-sm font-medium text-rose-bright underline underline-offset-4 hover:text-magenta"
+          className="font-typewriter mt-6 inline-block text-xs uppercase tracking-widest text-orange underline underline-offset-4 hover:text-orange-deep"
         >
           Change your RSVP
         </Link>
@@ -168,7 +173,7 @@ export default function RsvpForm({ initialToken }: Props) {
             setSuccessStatus(null);
             setSavedToken(null);
           }}
-          className="mt-4 block w-full text-sm text-ink-muted hover:text-foreground"
+          className="font-typewriter mt-4 block w-full text-xs uppercase tracking-widest text-ink-muted hover:text-foreground"
         >
           Edit again now
         </button>
@@ -179,15 +184,15 @@ export default function RsvpForm({ initialToken }: Props) {
   return (
     <form
       onSubmit={onSubmit}
-      className="animate-fade-in rounded-2xl border border-card-border bg-cream/90 p-6 shadow-sm shadow-rose/10 sm:p-8"
+      className="animate-fade-in border border-card-border bg-cream/50 p-6 sm:p-8"
     >
-      <h2 className="font-display text-xl font-semibold text-foreground">
-        {editToken ? "Update your RSVP" : "Will you be there?"}
+      <h2 className="font-typewriter text-sm font-medium uppercase tracking-[0.18em] text-foreground">
+        {editToken ? "Update your RSVP" : "Confirm arrival"}
       </h2>
-      <p className="mt-1 text-sm text-ink-muted">Please confirm your arrival</p>
+      <p className="font-script mt-1 text-2xl text-orange">See you after dark?</p>
 
       <label className="mt-6 block">
-        <span className="mb-2 block text-sm font-medium text-foreground">
+        <span className="font-typewriter mb-2 block text-xs font-medium uppercase tracking-widest text-orange">
           Your name
         </span>
         <input
@@ -195,14 +200,14 @@ export default function RsvpForm({ initialToken }: Props) {
           maxLength={100}
           value={form.name}
           onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          className="w-full rounded-xl border border-card-border bg-blush/40 px-4 py-3 text-base text-foreground outline-none ring-rose placeholder:text-rose/60 focus:ring-2"
+          className={fieldClass}
           placeholder="Full name"
           autoComplete="name"
         />
       </label>
 
       <fieldset className="mt-6">
-        <legend className="mb-3 text-sm font-medium text-foreground">
+        <legend className="font-typewriter mb-3 text-xs font-medium uppercase tracking-widest text-orange">
           Your response
         </legend>
         <div className="flex flex-col gap-2">
@@ -215,10 +220,10 @@ export default function RsvpForm({ initialToken }: Props) {
           ).map((option) => (
             <label
               key={option.value}
-              className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition ${
+              className={`flex cursor-pointer items-center gap-3 border px-4 py-3 transition ${
                 form.status === option.value
-                  ? "border-rose bg-blush"
-                  : "border-card-border bg-cream hover:border-rose/50"
+                  ? "border-orange bg-paper"
+                  : "border-card-border bg-cream/70 hover:border-orange/50"
               }`}
             >
               <input
@@ -229,9 +234,11 @@ export default function RsvpForm({ initialToken }: Props) {
                 onChange={() =>
                   setForm((f) => ({ ...f, status: option.value }))
                 }
-                className="size-4 accent-[var(--magenta)]"
+                className="size-4 accent-[var(--orange)]"
               />
-              <span className="text-foreground">{option.label}</span>
+              <span className="font-typewriter text-sm uppercase tracking-wide text-foreground">
+                {option.label}
+              </span>
             </label>
           ))}
         </div>
@@ -239,7 +246,7 @@ export default function RsvpForm({ initialToken }: Props) {
 
       {form.status === "coming" && (
         <label className="mt-6 block">
-          <span className="mb-2 block text-sm font-medium text-foreground">
+          <span className="font-typewriter mb-2 block text-xs font-medium uppercase tracking-widest text-orange">
             Number of people
           </span>
           <select
@@ -251,9 +258,9 @@ export default function RsvpForm({ initialToken }: Props) {
                 guestCount: Number(e.target.value) || 1,
               }))
             }
-            className="w-full appearance-none rounded-xl border border-card-border bg-blush/40 bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat px-4 py-3 text-base text-foreground outline-none ring-rose focus:ring-2"
+            className={`${fieldClass} appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat`}
             style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b5560'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`,
+              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23111111'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E")`,
             }}
           >
             {Array.from({ length: 6 }, (_, i) => i + 1).map((n) => (
@@ -262,14 +269,14 @@ export default function RsvpForm({ initialToken }: Props) {
               </option>
             ))}
           </select>
-          <span className="mt-1 block text-xs text-ink-muted">
+          <span className="font-typewriter mt-1 block text-[11px] uppercase tracking-widest text-ink-muted">
             Total headcount including you
           </span>
         </label>
       )}
 
       {error && (
-        <p className="mt-4 rounded-xl bg-blush px-4 py-3 text-sm text-magenta">
+        <p className="font-typewriter mt-4 border border-orange bg-paper px-4 py-3 text-xs uppercase tracking-widest text-orange-deep">
           {error}
         </p>
       )}
@@ -277,7 +284,7 @@ export default function RsvpForm({ initialToken }: Props) {
       <button
         type="submit"
         disabled={submitting}
-        className="mt-8 w-full rounded-xl bg-rose-bright px-4 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-magenta disabled:cursor-not-allowed disabled:opacity-60"
+        className="font-typewriter mt-8 w-full bg-orange px-4 py-3.5 text-sm font-semibold uppercase tracking-[0.18em] text-cream transition hover:bg-orange-deep disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting
           ? "Sending…"
